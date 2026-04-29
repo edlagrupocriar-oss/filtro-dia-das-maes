@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filtro Dia das Mães</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:linear-gradient(180deg,#fff7fb,#ffe9f2);
+      color:#5f3158;
+      min-height:100vh;
+      padding:18px;
+    }
+    .wrap{max-width:520px;margin:0 auto}
+    h1{font-size:28px;margin:8px 0 4px;text-align:center}
+    p{margin:0 0 14px;text-align:center;color:#8a6480;line-height:1.45}
+    .phone{
+      position:relative;
+      width:100%;
+      aspect-ratio:9/16;
+      border-radius:28px;
+      overflow:hidden;
+      background:#ead3df;
+      box-shadow:0 18px 45px rgba(156,64,110,.22);
+      border:8px solid white;
+    }
+    video,canvas,.overlay{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+    }
+    video,canvas{object-fit:cover}
+    canvas{display:none}
+    .overlay{
+      z-index:3;
+      pointer-events:none;
+    }
+    .top-label{
+      position:absolute;
+      z-index:4;
+      left:7%;
+      right:7%;
+      top:4%;
+      padding:16px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.82);
+      text-align:center;
+      box-shadow:0 8px 22px rgba(188,80,125,.20);
+    }
+    .top-label strong{
+      display:block;
+      color:#c94378;
+      font-size:23px;
+      line-height:1.05;
+    }
+    .top-label span{
+      display:block;
+      margin-top:5px;
+      color:#8a6480;
+      font-size:13px;
+    }
+    .bottom-label{
+      position:absolute;
+      z-index:4;
+      left:8%;
+      right:8%;
+      bottom:6%;
+      padding:16px 12px;
+      border-radius:24px;
+      background:rgba(255,255,255,.82);
+      text-align:center;
+      box-shadow:0 8px 22px rgba(188,80,125,.18);
+    }
+    .bottom-label strong{
+      display:block;
+      color:#c94378;
+      font-size:22px;
+    }
+    .bottom-label span{
+      color:#8a6480;
+      font-size:14px;
+    }
+    .flower{
+      position:absolute;
+      z-index:4;
+      width:96px;
+      height:96px;
+      filter:drop-shadow(0 5px 8px rgba(150,60,100,.18));
+    }
+    .f1{top:11%;left:3%;transform:rotate(-18deg)}
+    .f2{top:10%;right:2%;transform:rotate(18deg)}
+    .f3{bottom:4%;left:1%;transform:scale(.8) rotate(12deg)}
+    .f4{bottom:4%;right:1%;transform:scale(.8) rotate(-12deg)}
+    .controls{
+      margin-top:16px;
+      display:grid;
+      gap:10px;
+    }
+    button{
+      border:0;
+      border-radius:999px;
+      padding:14px 18px;
+      font-weight:700;
+      font-size:16px;
+      color:white;
+      background:#c94378;
+      cursor:pointer;
+    }
+    button.secondary{background:#8d6683}
+    button:disabled{background:#d8b8c8;cursor:not-allowed}
+    .status{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      background:rgba(255,255,255,.7);
+      color:#7a5871;
+      text-align:center;
+      font-size:14px;
+      line-height:1.4;
+    }
+    .how{
+      margin-top:18px;
+      padding:16px;
+      background:rgba(255,255,255,.72);
+      border-radius:20px;
+      line-height:1.55;
+      color:#6b4a63;
+      font-size:14px;
+    }
+    .how strong{color:#c94378}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Filtro Dia das Mães</h1>
+    <p>Abra a câmera, tire sua foto com a moldura e baixe a imagem.</p>
+
+    <div class="phone">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="canvas"></canvas>
+
+      <svg class="overlay" viewBox="0 0 900 1600" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="18" y="18" width="864" height="1564" rx="60" fill="none" stroke="#fff" stroke-width="9" opacity=".95"/>
+        <rect x="35" y="35" width="830" height="1530" rx="50" fill="none" stroke="#f8bdd3" stroke-width="8" opacity=".95"/>
+        <path d="M0 0 H900 V240 C700 180 560 210 460 160 C310 85 190 135 0 78 Z" fill="#ffe6f0" opacity=".42"/>
+        <path d="M0 1600 H900 V1350 C710 1428 580 1390 450 1450 C300 1520 150 1440 0 1510 Z" fill="#ffe6f0" opacity=".52"/>
+      </svg>
+
+      <div class="top-label">
+        <strong>Feliz Dia das Mães</strong>
+        <span>amor que inspira todos os dias</span>
+      </div>
+
+      <svg class="flower f1" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="16" fill="#ffd76a"/>
+        <circle cx="60" cy="27" r="24" fill="#f6a9c5"/>
+        <circle cx="91" cy="49" r="24" fill="#f9c4d7"/>
+        <circle cx="79" cy="86" r="24" fill="#f7b6ce"/>
+        <circle cx="41" cy="86" r="24" fill="#f9d2df"/>
+        <circle cx="29" cy="49" r="24" fill="#f6a9c5"/>
+      </svg>
+      <svg class="flower f2" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="16" fill="#ffd76a"/>
+        <circle cx="60" cy="27" r="24" fill="#f6a9c5"/>
+        <circle cx="91" cy="49" r="24" fill="#f9c4d7"/>
+        <circle cx="79" cy="86" r="24" fill="#f7b6ce"/>
+        <circle cx="41" cy="86" r="24" fill="#f9d2df"/>
+        <circle cx="29" cy="49" r="24" fill="#f6a9c5"/>
+      </svg>
+      <svg class="flower f3" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="16" fill="#ffd76a"/>
+        <circle cx="60" cy="27" r="24" fill="#f6a9c5"/>
+        <circle cx="91" cy="49" r="24" fill="#f9c4d7"/>
+        <circle cx="79" cy="86" r="24" fill="#f7b6ce"/>
+        <circle cx="41" cy="86" r="24" fill="#f9d2df"/>
+        <circle cx="29" cy="49" r="24" fill="#f6a9c5"/>
+      </svg>
+      <svg class="flower f4" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="16" fill="#ffd76a"/>
+        <circle cx="60" cy="27" r="24" fill="#f6a9c5"/>
+        <circle cx="91" cy="49" r="24" fill="#f9c4d7"/>
+        <circle cx="79" cy="86" r="24" fill="#f7b6ce"/>
+        <circle cx="41" cy="86" r="24" fill="#f9d2df"/>
+        <circle cx="29" cy="49" r="24" fill="#f6a9c5"/>
+      </svg>
+
+      <div class="bottom-label">
+        <strong>Meu melhor presente</strong>
+        <span>#DiaDasMães</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="start">Abrir câmera</button>
+      <button id="shoot" disabled>Capturar foto</button>
+      <button id="download" disabled>Baixar foto</button>
+      <button id="again" class="secondary" disabled>Tirar outra</button>
+    </div>
+
+    <div class="status" id="status">Toque em “Abrir câmera” para começar.</div>
+
+    <div class="how">
+      <strong>Para virar QR Code:</strong> publique este único arquivo HTML em uma página HTTPS, copie a URL publicada e gere o QR Code com ela. A câmera do celular normalmente só abre em site seguro, com endereço começando por <strong>https://</strong>.
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const start = document.getElementById("start");
+    const shoot = document.getElementById("shoot");
+    const download = document.getElementById("download");
+    const again = document.getElementById("again");
+    const statusBox = document.getElementById("status");
+    let stream;
+    let savedImage;
+
+    async function openCamera(){
+      try{
+        stream = await navigator.mediaDevices.getUserMedia({
+          video:{facingMode:"user", width:{ideal:1080}, height:{ideal:1920}},
+          audio:false
+        });
+        video.srcObject = stream;
+        await video.play();
+        shoot.disabled = false;
+        statusBox.textContent = "Câmera aberta. Enquadre o rosto e toque em Capturar foto.";
+      }catch(e){
+        statusBox.textContent = "Não consegui abrir a câmera. Verifique a permissão do navegador e se o site está em HTTPS.";
+      }
+    }
+
+    function drawFlower(ctx, x, y, s){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(s,s);
+      const petals = [
+        [0,-30,"#f6a9c5"], [28,-10,"#f9c4d7"], [18,24,"#f7b6ce"],
+        [-18,24,"#f9d2df"], [-28,-10,"#f6a9c5"]
+      ];
+      petals.forEach(p=>{
+        ctx.beginPath(); ctx.fillStyle=p[2]; ctx.arc(p[0],p[1],24,0,Math.PI*2); ctx.fill();
+      });
+      ctx.beginPath(); ctx.fillStyle="#ffd76a"; ctx.arc(0,0,16,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
+    function roundRect(ctx,x,y,w,h,r){
+      ctx.beginPath();
+      ctx.moveTo(x+r,y);
+      ctx.arcTo(x+w,y,x+w,y+h,r);
+      ctx.arcTo(x+w,y+h,x,y+h,r);
+      ctx.arcTo(x,y+h,x,y,r);
+      ctx.arcTo(x,y,x+w,y,r);
+      ctx.closePath();
+    }
+
+    function capture(){
+      const w = video.videoWidth;
+      const h = video.videoHeight;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video,0,0,w,h);
+
+      ctx.strokeStyle = "rgba(255,255,255,.95)";
+      ctx.lineWidth = w * .012;
+      roundRect(ctx,w*.025,h*.025,w*.95,h*.95,w*.06);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(248,189,211,.95)";
+      ctx.lineWidth = w * .01;
+      roundRect(ctx,w*.045,h*.045,w*.91,h*.91,w*.045);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(255,255,255,.82)";
+      roundRect(ctx,w*.08,h*.045,w*.84,h*.115,w*.055);
+      ctx.fill();
+      ctx.fillStyle = "#c94378";
+      ctx.textAlign = "center";
+      ctx.font = "bold " + Math.round(w*.058) + "px Arial";
+      ctx.fillText("Feliz Dia das Mães", w/2, h*.105);
+      ctx.fillStyle = "#8a6480";
+      ctx.font = Math.round(w*.031) + "px Arial";
+      ctx.fillText("amor que inspira todos os dias", w/2, h*.135);
+
+      ctx.fillStyle = "rgba(255,255,255,.82)";
+      roundRect(ctx,w*.1,h*.82,w*.8,h*.105,w*.035);
+      ctx.fill();
+      ctx.fillStyle = "#c94378";
+      ctx.font = "bold " + Math.round(w*.05) + "px Arial";
+      ctx.fillText("Meu melhor presente", w/2, h*.865);
+      ctx.fillStyle = "#8a6480";
+      ctx.font = Math.round(w*.034) + "px Arial";
+      ctx.fillText("#DiaDasMães", w/2, h*.898);
+
+      drawFlower(ctx,w*.12,h*.16,w*.00105);
+      drawFlower(ctx,w*.88,h*.16,w*.00105);
+      drawFlower(ctx,w*.13,h*.91,w*.0009);
+      drawFlower(ctx,w*.87,h*.91,w*.0009);
+
+      savedImage = canvas.toDataURL("image/png");
+      canvas.style.display = "block";
+      video.style.display = "none";
+      download.disabled = false;
+      again.disabled = false;
+      statusBox.textContent = "Foto capturada. Agora toque em Baixar foto.";
+    }
+
+    function downloadPhoto(){
+      const a = document.createElement("a");
+      a.href = savedImage;
+      a.download = "foto-dia-das-maes.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function reset(){
+      canvas.style.display = "none";
+      video.style.display = "block";
+      download.disabled = true;
+      again.disabled = true;
+      statusBox.textContent = "Pode tirar outra foto.";
+    }
+
+    start.onclick = openCamera;
+    shoot.onclick = capture;
+    download.onclick = downloadPhoto;
+    again.onclick = reset;
+  </script>
+</body>
+</html>
